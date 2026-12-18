@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning Overview · FPA AI</title>
+<meta name="description" content="FP&A planning overview for SAPBDC Consulting LLC — plan attainment, revenue bridge, margin and EBITDA tracking with a deterministic sample model.">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/watermark.css">
+<link rel="stylesheet" href="../assets/css/treasury-consistency.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+    <div class="contextbar" id="contextbar"></div>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> FY2026 planning cycle</div>
+          <h1>Planning Overview</h1>
+          <p class="page-sub">Budget, rolling forecast and actuals reconciled into one view. Revenue is modelled bottom-up
+            from volume &times; price drivers, so every number on this page ties to the budget grid and the scenario lab.</p>
+        </div>
+        <div class="head-actions">
+          <div class="segmented" id="scopePicker"></div>
+          <button class="btn" id="exportBtn"><i data-lucide="download"></i> Export CSV</button>
+          <button class="btn" id="printBtn"><i data-lucide="printer"></i> Print</button>
+          <button class="btn primary" id="reportBtn"><i data-lucide="file-text"></i> Board summary</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Revenue: actual, plan and latest estimate</div>
+            <div class="panel-sub">Closed months show actuals; open months show the L1 latest estimate against budget.</div></div>
+          <div class="panel-tools">
+            <span class="badge green">Actual</span><span class="badge cyan">Plan</span>
+            <span class="badge violet">Latest estimate</span><span class="badge neutral">FY2025</span>
+          </div>
+        </div>
+        <div class="period-ribbon" id="periodRibbon"></div>
+        <div class="panel-body"><div class="chart-area tall"><canvas id="revChart"></canvas></div></div>
+        <div class="panel-foot" id="revFoot"></div>
+      </div>
+
+      <div class="grid g-2-1 mt-14">
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Revenue bridge · FY2025 actual to FY2026 outlook</div>
+            <div class="panel-sub">Growth decomposed into volume, price, mix, new logos and FX translation.</div></div></div>
+          <div class="panel-body"><div class="chart-area"><canvas id="bridgeChart"></canvas></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Revenue mix</div>
+            <div class="panel-sub">FY2026 outlook by stream</div></div></div>
+          <div class="panel-body"><div class="chart-area"><canvas id="mixChart"></canvas></div></div>
+          <div class="panel-foot" id="mixFoot"></div>
+        </div>
+      </div>
+
+      <div class="grid g-3-2 mt-14">
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Quarterly performance</div>
+            <div class="panel-sub">Revenue, gross margin and EBITDA by quarter</div></div>
+            <div class="panel-tools"><button class="btn sm" id="qCsvBtn"><i data-lucide="download"></i> CSV</button></div></div>
+          <div class="pgrid-wrap"><table class="pgrid" id="quarterGrid"></table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Planning brief</div>
+            <div class="panel-sub">Generated from the same model as the pages</div></div></div>
+          <div class="panel-body" id="insightList"></div>
+        </div>
+      </div>
+
+      <div class="grid g-2 mt-14">
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Margin and expense ratio trend</div>
+            <div class="panel-sub">Gross margin and operating expense ratio against policy limits</div></div></div>
+          <div class="panel-body"><div class="chart-area sm"><canvas id="marginChart"></canvas></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Open planning alerts</div>
+            <div class="panel-sub">Lines outside the ±3.5% tolerance and policy limit breaches</div></div>
+            <div class="panel-tools"><button class="btn sm" id="alertsBtn"><i data-lucide="bell"></i> View all</button></div></div>
+          <div class="panel-body" id="alertList"></div>
+        </div>
+      </div>
+
+      <div class="disclaimer mt-18"><i data-lucide="shield-check"></i><span id="discText"></span></div>
+    </main>
+
+    <footer class="page-footer" id="pageFooter"></footer>
+  </div>
+</div>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/calc.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/overview.js"></script>
+<script src="../assets/js/watermark.js"></script>
+</body>
+</html>

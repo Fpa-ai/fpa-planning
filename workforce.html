@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workforce Planning · FPA AI</title>
+<meta name="description" content="Workforce planning for SAPBDC Consulting LLC — headcount, role costs, attrition and hiring plan against the approved cap.">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+    <div class="contextbar" id="contextbar"></div>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> People plan</div>
+          <h1>Workforce Planning</h1>
+          <p class="page-sub">Headcount, loaded cost and hiring pipeline against the approved cap. Employee cost rolls into the
+            department budgets on the budget grid, so people decisions and the P&amp;L stay connected.</p>
+        </div>
+        <div class="head-actions">
+          <div class="segmented" id="scopePicker"></div>
+          <button class="btn" id="exportBtn"><i data-lucide="download"></i> Export CSV</button>
+          <button class="btn" id="printBtn"><i data-lucide="printer"></i> Print</button>
+          <button class="btn primary" id="reportBtn"><i data-lucide="file-text"></i> Board summary</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Headcount trend</div>
+            <div class="panel-sub">Forecast closing headcount against the approved plan and cap</div></div>
+          <div class="panel-tools"><span class="badge violet">Forecast</span><span class="badge cyan">Plan</span><span class="badge red">Cap</span></div>
+        </div>
+        <div class="panel-body"><div class="chart-area"><canvas id="hcChart"></canvas></div></div>
+        <div class="panel-foot" id="hcFoot"></div>
+      </div>
+
+      <div class="grid g-2-1 mt-14">
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Roles and loaded cost</div>
+            <div class="panel-sub">Base salary, bonus and benefits by role band</div></div>
+          <div class="panel-tools"><button class="btn sm" id="roleCsvBtn"><i data-lucide="download"></i> CSV</button></div></div>
+          <div class="table-wrap"><table class="dtable" id="roleTable"></table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Cap and attrition</div>
+            <div class="panel-sub">Workforce guardrails</div></div></div>
+          <div class="panel-body" id="guardList"></div>
+        </div>
+      </div>
+
+      <div class="panel mt-14">
+        <div class="panel-head"><div><div class="panel-title">Headcount and cost by department</div>
+          <div class="panel-sub">Approved headcount, forecast cost and variance</div></div></div>
+        <div class="table-wrap"><table class="dtable" id="deptTable"></table></div>
+      </div>
+
+      <div class="panel mt-14">
+        <div class="panel-head"><div><div class="panel-title">Hiring plan</div>
+          <div class="panel-sub">Open requisitions and the annualised cost of the plan</div></div>
+          <div class="panel-tools"><span class="badge amber" id="reqBadge">—</span></div></div>
+        <div class="table-wrap"><table class="dtable" id="hireTable"></table></div>
+        <div class="panel-foot" id="hireFoot"></div>
+      </div>
+
+      <div class="disclaimer mt-18"><i data-lucide="shield-check"></i><span id="discText"></span></div>
+    </main>
+
+    <footer class="page-footer" id="pageFooter"></footer>
+  </div>
+</div>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/calc.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/workforce.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolling Forecast · FPA AI</title>
+<meta name="description" content="18-month rolling forecast for SAPBDC Consulting LLC — FY2026 actuals and latest estimate plus the FY2027 first-half carry-forward.">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+    <div class="contextbar" id="contextbar"></div>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Rolling 6-quarter forecast</div>
+          <h1>Rolling Forecast</h1>
+          <p class="page-sub">Closed actuals, the L1 latest estimate and an 18-month horizon in one continuous view. The forecast re-baselines
+            at every checkpoint and reconciles to the budget grid and scenario lab.</p>
+        </div>
+        <div class="head-actions">
+          <div class="segmented" id="scopePicker"></div>
+          <button class="btn" id="exportBtn"><i data-lucide="download"></i> Export CSV</button>
+          <button class="btn" id="printBtn"><i data-lucide="printer"></i> Print</button>
+          <button class="btn primary" id="reportBtn"><i data-lucide="file-text"></i> Board summary</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">18-month revenue and EBITDA horizon</div>
+            <div class="panel-sub">FY2026 actual and latest estimate, then the FY2027 first-half carry-forward.</div></div>
+          <div class="panel-tools"><span class="badge green">Actual</span><span class="badge violet">Forecast</span><span class="badge cyan">EBITDA</span></div>
+        </div>
+        <div class="panel-body"><div class="chart-area tall"><canvas id="rollChart"></canvas></div></div>
+        <div class="panel-foot" id="rollFoot"></div>
+      </div>
+
+      <div class="grid g-2-1 mt-14">
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Forecast checkpoints</div>
+            <div class="panel-sub">Accuracy improves as the horizon shortens; each checkpoint re-baselines the plan.</div></div>
+          <div class="panel-tools"><span class="badge neutral">L1 · L4 · L8 · L13</span></div></div>
+          <div class="panel-body" id="checkpointList"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Forecast quality</div>
+            <div class="panel-sub">Bias and accuracy guardrails</div></div></div>
+          <div class="panel-body" id="qualityList"></div>
+        </div>
+      </div>
+
+      <div class="panel mt-14">
+        <div class="panel-head">
+          <div><div class="panel-title">Monthly rolling forecast</div>
+            <div class="panel-sub">FY2026 monthly detail followed by the FY2027 first-half carry-forward.</div></div>
+          <div class="panel-tools"><button class="btn sm" id="tableCsvBtn"><i data-lucide="download"></i> CSV</button></div>
+        </div>
+        <div class="pgrid-wrap"><table class="pgrid" id="rollTable"></table></div>
+        <div class="panel-foot" id="tableFoot"></div>
+      </div>
+
+      <div class="disclaimer mt-18"><i data-lucide="shield-check"></i><span id="discText"></span></div>
+    </main>
+
+    <footer class="page-footer" id="pageFooter"></footer>
+  </div>
+</div>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/calc.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/forecast.js"></script>
+</body>
+</html>

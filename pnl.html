@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P&amp;L Explorer · FPA AI</title>
+<meta name="description" content="Full P&amp;L explorer for SAPBDC Consulting LLC — actual, plan and forecast by period with margin and expense detail.">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+    <div class="contextbar" id="contextbar"></div>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Financial statements</div>
+          <h1>P&amp;L Explorer</h1>
+          <p class="page-sub">The full income statement for the selected period, with actual, plan and forecast side by side.
+            Segment revenue and department expense roll up from the same driver model used everywhere else.</p>
+        </div>
+        <div class="head-actions">
+          <div class="segmented" id="scopePicker"></div>
+          <div class="segmented" id="periodMode"></div>
+          <button class="btn" id="exportBtn"><i data-lucide="download"></i> Export CSV</button>
+          <button class="btn" id="printBtn"><i data-lucide="printer"></i> Print</button>
+          <button class="btn primary" id="reportBtn"><i data-lucide="file-text"></i> Board summary</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Income statement · <span id="pnlLabel">—</span></div>
+            <div class="panel-sub">USD, entity-scoped. Variance column is actual versus plan; forecast shown for horizon context.</div></div>
+          <div class="panel-tools"><span class="badge green">Actual</span><span class="badge cyan">Plan</span><span class="badge violet">Forecast</span></div>
+        </div>
+        <div class="table-wrap"><table class="dtable" id="pnlTable"></table></div>
+        <div class="panel-foot" id="pnlFoot"></div>
+      </div>
+
+      <div class="grid g-2 mt-14">
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Operating expense mix</div>
+            <div class="panel-sub">Forecast operating expenses by department for the period</div></div></div>
+          <div class="panel-body"><div class="chart-area"><canvas id="opexChart"></canvas></div></div>
+          <div class="panel-foot" id="opexFoot"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Quarterly profit</div>
+            <div class="panel-sub">Gross profit, EBITDA and net income by quarter</div></div></div>
+          <div class="panel-body"><div class="chart-area"><canvas id="quarterChart"></canvas></div></div>
+          <div class="panel-foot" id="quarterFoot"></div>
+        </div>
+      </div>
+
+      <div class="grid g-2-1 mt-14">
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Revenue by stream</div>
+            <div class="panel-sub">Actual versus plan and the year on year movement</div></div></div>
+          <div class="table-wrap"><table class="dtable" id="segmentTable"></table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Statement notes</div>
+            <div class="panel-sub">Generated from the model</div></div></div>
+          <div class="panel-body" id="statementNotes"></div>
+        </div>
+      </div>
+
+      <div class="disclaimer mt-18"><i data-lucide="shield-check"></i><span id="discText"></span></div>
+    </main>
+
+    <footer class="page-footer" id="pageFooter"></footer>
+  </div>
+</div>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/calc.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pnl.js"></script>
+</body>
+</html>

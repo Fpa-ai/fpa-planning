@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Builder · FPA AI</title>
+<meta name="description" content="Driver-based FY2026 budget builder for SAPBDC Consulting LLC — revenue drivers, department budgets and a reconciled budget grid.">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+    <div class="contextbar" id="contextbar"></div>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> FY2026 planning cycle</div>
+          <h1>Budget Builder</h1>
+          <p class="page-sub">The board-approved budget, built bottom-up from volume &times; price drivers. Every revenue line ties to the
+            rolling forecast, variance analysis and scenario lab because they all read from the same model.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn" id="exportBtn"><i data-lucide="download"></i> Export CSV</button>
+          <button class="btn" id="printBtn"><i data-lucide="printer"></i> Print</button>
+          <button class="btn primary" id="reportBtn"><i data-lucide="file-text"></i> Board summary</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Revenue drivers</div>
+            <div class="panel-sub">Each stream is modelled from explicit drivers; the annual plan is the product of those drivers.</div></div>
+          <div class="panel-tools"><span class="badge cyan">Driver-based</span><span class="badge neutral" id="driverTotal">—</span></div>
+        </div>
+        <div class="panel-body"><div class="grid g-2" id="driverGrid"></div></div>
+      </div>
+
+      <div class="panel mt-14">
+        <div class="panel-head">
+          <div><div class="panel-title">Budget grid · FY2026</div>
+            <div class="panel-sub">Monthly plan by stream, cost line and department. Figures are USD, entity-scoped.</div></div>
+          <div class="panel-tools">
+            <div class="segmented" id="gridView">
+              <button data-view="month" class="selected">Monthly</button>
+              <button data-view="quarter">Quarterly</button>
+            </div>
+            <button class="btn sm" id="gridCsvBtn"><i data-lucide="download"></i> CSV</button>
+          </div>
+        </div>
+        <div class="pgrid-wrap"><table class="pgrid" id="budgetGrid"></table></div>
+        <div class="panel-foot" id="gridFoot"></div>
+      </div>
+
+      <div class="grid g-2-1 mt-14">
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Department budgets</div>
+            <div class="panel-sub">Plan versus latest estimate, with variance and status</div></div></div>
+          <div class="panel-body tight"><div class="table-wrap"><table class="dtable" id="deptTable"></table></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Budget discipline</div>
+            <div class="panel-sub">Policy guardrails and controls</div></div></div>
+          <div class="panel-body" id="policyList"></div>
+        </div>
+      </div>
+
+      <div class="disclaimer mt-18"><i data-lucide="shield-check"></i><span id="discText"></span></div>
+    </main>
+
+    <footer class="page-footer" id="pageFooter"></footer>
+  </div>
+</div>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/calc.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/budget.js"></script>
+</body>
+</html>

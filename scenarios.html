@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenario Lab · FPA AI</title>
+<meta name="description" content="Scenario lab for SAPBDC Consulting LLC — compare base, upside, downside and stress cases and build a custom case.">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+    <div class="contextbar" id="contextbar"></div>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Decision support</div>
+          <h1>Scenario Lab</h1>
+          <p class="page-sub">Compare the board plan against upside, downside and severe-stress cases, then build a custom case.
+            Every case runs through the same driver engine as the budget, so the impact is always comparable.</p>
+        </div>
+        <div class="head-actions">
+          <div class="segmented" id="scopePicker"></div>
+          <button class="btn" id="exportBtn"><i data-lucide="download"></i> Export CSV</button>
+          <button class="btn primary" id="reportBtn"><i data-lucide="file-text"></i> Board summary</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Scenario comparison</div>
+            <div class="panel-sub">Revenue, EBITDA and headcount for each case, with the spread against base.</div></div>
+          <div class="panel-tools"><span class="badge cyan">Base</span><span class="badge green">Upside</span><span class="badge amber">Downside</span><span class="badge red">Stress</span></div>
+        </div>
+        <div class="table-wrap"><table class="dtable" id="scenTable"></table></div>
+        <div class="panel-foot" id="scenFoot"></div>
+      </div>
+
+      <div class="grid g-2 mt-14">
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Revenue and EBITDA by case</div>
+            <div class="panel-sub">Full-year FY2026 outlook</div></div></div>
+          <div class="panel-body"><div class="chart-area"><canvas id="scenChart"></canvas></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Margin versus policy floor</div>
+            <div class="panel-sub">Gross and EBITDA margin against the policy floors</div></div></div>
+          <div class="panel-body"><div class="chart-area"><canvas id="marginChart"></canvas></div></div>
+        </div>
+      </div>
+
+      <div class="panel mt-14">
+        <div class="panel-head"><div><div class="panel-title">Scenario cards</div>
+          <div class="panel-sub">Activate a case to apply it across the whole workspace</div></div></div>
+        <div class="panel-body"><div class="grid g-4" id="scenCards"></div></div>
+      </div>
+
+      <div class="grid g-1-2 mt-14">
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Custom case builder</div>
+            <div class="panel-sub">Move the drivers to model a case not covered by a preset</div></div>
+          <div class="panel-tools"><span class="badge neutral" id="customChip">Base</span></div></div>
+          <div class="panel-body" id="customControls"></div>
+          <div class="panel-foot">
+            <button class="btn sm" id="customReset">Reset</button>
+            <button class="btn sm primary" id="customApply" style="margin-left:auto">Apply custom case</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Custom case impact</div>
+            <div class="panel-sub">Versus the base plan</div></div></div>
+          <div class="panel-body" id="customImpact"></div>
+        </div>
+      </div>
+
+      <div class="panel mt-14">
+        <div class="panel-head"><div><div class="panel-title">Scenario playbook</div>
+          <div class="panel-sub">Management actions triggered by each case</div></div></div>
+        <div class="panel-body" id="playbook"></div>
+      </div>
+
+      <div class="disclaimer mt-18"><i data-lucide="shield-check"></i><span id="discText"></span></div>
+    </main>
+
+    <footer class="page-footer" id="pageFooter"></footer>
+  </div>
+</div>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/calc.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/scenarios.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variance Analysis · FPA AI</title>
+<meta name="description" content="Line-by-line variance analysis for SAPBDC Consulting LLC — actual versus plan, forecast versus plan and price/volume/mix decomposition.">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+    <div class="contextbar" id="contextbar"></div>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Performance review</div>
+          <h1>Variance Analysis</h1>
+          <p class="page-sub">Every P&amp;L line versus plan, with price, volume and mix decomposition. Lines outside the
+            ±3.5% policy tolerance are flagged for the monthly performance meeting.</p>
+        </div>
+        <div class="head-actions">
+          <div class="segmented" id="scopePicker"></div>
+          <div class="segmented" id="comparePicker"></div>
+          <button class="btn" id="exportBtn"><i data-lucide="download"></i> Export CSV</button>
+          <button class="btn primary" id="reportBtn"><i data-lucide="file-text"></i> Board summary</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Variance by line · <span id="varLabel">—</span></div>
+            <div class="panel-sub">Click any line to see the monthly bridge and commentary.</div></div>
+          <div class="panel-tools"><span class="badge green">Within</span><span class="badge amber">Watch</span><span class="badge red">Outside</span></div>
+        </div>
+        <div class="table-wrap"><table class="dtable" id="varTable"></table></div>
+        <div class="panel-foot" id="varFoot"></div>
+      </div>
+
+      <div class="grid g-2-1 mt-14">
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Price · volume · mix decomposition</div>
+            <div class="panel-sub">Contribution of each driver to the revenue variance by stream.</div></div></div>
+          <div class="panel-body"><div class="chart-area"><canvas id="pvmChart"></canvas></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Variance alerts</div>
+            <div class="panel-sub">Items requiring action</div></div></div>
+          <div class="panel-body" id="alertList"></div>
+        </div>
+      </div>
+
+      <div class="panel mt-14">
+        <div class="panel-head"><div><div class="panel-title">Decomposition detail</div>
+          <div class="panel-sub">Actual versus plan by stream, FY-to-date</div></div></div>
+        <div class="table-wrap"><table class="dtable" id="pvmTable"></table></div>
+      </div>
+
+      <div class="disclaimer mt-18"><i data-lucide="shield-check"></i><span id="discText"></span></div>
+    </main>
+
+    <footer class="page-footer" id="pageFooter"></footer>
+  </div>
+</div>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/calc.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/variance.js"></script>
+</body>
+</html>
